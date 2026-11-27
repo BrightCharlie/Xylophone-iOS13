@@ -7,15 +7,27 @@
 //
 
 import UIKit
+import AVFAudio
 
 class ViewController: UIViewController {
 
+    var player: AVAudioPlayer!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
     }
 
-
+    @IBAction func keyPressed(_ sender: UIButton) {
+        
+        //print(sender.currentTitle!)
+        playSound(noteToPlay: sender.currentTitle!)
+    }
     
+    func playSound(noteToPlay: String) {
+        let url = Bundle.main.url(forResource: noteToPlay, withExtension:"wav")
+        player = try! AVAudioPlayer(contentsOf: url!)
+        player.play()
+    }
 
 }
 
